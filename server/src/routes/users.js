@@ -10,8 +10,9 @@ import {
 const router = Router();
 
 // Creating a user is now done through POST /api/auth/register.
-router.get('/', getAllUsers);
-router.get('/:id', getUser);
+// Listing users exposes e-mail addresses, so it requires a logged-in user.
+router.get('/', requireAuth, getAllUsers);
+router.get('/:id', requireAuth, getUser);
 router.patch('/:id', requireAuth, updateUser);
 router.delete('/:id', requireAuth, deleteUser);
 

@@ -31,7 +31,7 @@ export async function getReview(req, res, next) {
 export async function getCourseSummary(req, res, next) {
   try {
     const { courseCode } = req.query;
-    if (!courseCode) return res.status(400).json({ message: 'courseCode query parameter is required' });
+    if (typeof courseCode !== 'string' || !courseCode.trim() || courseCode.length > 20) return res.status(400).json({ message: 'courseCode query parameter is required' });
 
     const [summary] = await Review.aggregate([
       { $match: { courseCode: courseCode.toUpperCase() } },
