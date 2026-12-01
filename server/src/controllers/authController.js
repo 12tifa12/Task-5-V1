@@ -6,7 +6,7 @@ import { User } from '../models/User.js';
 const registerSchema = Joi.object({
   name: Joi.string().min(2).max(60).required(),
   email: Joi.string().email().required(),
-  password: Joi.string().min(6).required()
+  password: Joi.string().min(8).max(72).required()
 });
 
 // POST /api/auth/register
@@ -27,7 +27,7 @@ export async function register(req, res, next) {
 
 const loginSchema = Joi.object({
   email: Joi.string().email().required(),
-  password: Joi.string().required()
+  password: Joi.string().max(72).required()
 });
 
 // POST /api/auth/login
@@ -57,7 +57,7 @@ export async function me(req, res, next) {
 
 function signToken(user) {
   const payload = { id: user._id.toString(), name: user.name };
-  return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN || '7d' });
+  return jwt.sign(payload, process.env.JWT_SECRET, { algorithm: 'HS256', expiresIn: process.env.JWT_EXPIRES_IN || '7d' });
 }
 
 function publicUser(u) {
